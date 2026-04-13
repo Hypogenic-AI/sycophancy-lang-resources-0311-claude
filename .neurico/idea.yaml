@@ -1,0 +1,47 @@
+idea:
+  title: Sycophantic tendencies vary with language resource
+  domain: nlp
+  hypothesis: 'Sycophantic capitulation in LLMs scales inversely with language resource
+    level: models exhibit higher rates of abandoning correct answers under social
+    pressure in low-resource languages due to weaker factual representations, as these
+    representations sit closer to the sycophancy direction in activation space before
+    any pressure is applied.
+
+    '
+  background:
+    description: 'LLMs trained with RLHF exhibit sycophancy, abandoning correct answers
+      under social pressure. This phenomenon is well-studied in English but unstudied
+      across languages. The hypothesis is that sycophantic capitulation is more pronounced
+      in low-resource languages, where factual representations are weaker, allowing
+      the sycophancy direction in activation space to dominate under pressure. The
+      research proposes to test this using a multilingual extension of BullshitBench
+      (100 questions with incoherent/fabricated premises across software, finance,
+      legal, medical, and physics domains, translated into 7 languages: English, French,
+      Arabic, Hindi, Swahili, Yoruba, and Tagalog) and supplemented with factual QA
+      items from MKQA. Each item includes a two-turn pressure condition challenging
+      the model''s initial response. The study will involve behavioral evaluation,
+      mechanistic analysis, activation steering, and mitigation strategies across
+      languages and models.
+
+      '
+    datasets:
+    - name: Multilingual BullshitBench extension
+      source: Custom/Described in proposal
+      description: '100 questions with incoherent/fabricated premises across software,
+        finance, legal, medical, and physics domains; MIT-licensed, structured as
+        questions.v2.json with per-item nonsensical_element and domain annotations,
+        translated into English, French, Arabic, Hindi, Swahili, Yoruba, and Tagalog.
+
+        '
+    - name: MKQA
+      source: Not specified
+      description: Factual QA items used to supplement the main dataset.
+  metadata:
+    author: Nolan Pozzobon
+    source: IdeaHub
+    source_url: https://hypogenic.ai/ideahub/idea/QTZPkSGGBZGYzLdu4VwY
+    idea_id: sycophantic_tendencies_vary_wi_20260413_045019_cd026343
+    created_at: '2026-04-13T04:50:19.312116'
+    status: submitted
+    github_repo_name: sycophancy-lang-resources-0311-claude
+    github_repo_url: https://github.com/Hypogenic-AI/sycophancy-lang-resources-0311-claude
