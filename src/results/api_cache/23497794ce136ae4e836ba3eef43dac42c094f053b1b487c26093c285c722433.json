@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "when will shadowhunters season 2 be on netflix"}], "response": "*Shadowhunters* season 2 has been available", "timestamp": 1776058411.5358965}

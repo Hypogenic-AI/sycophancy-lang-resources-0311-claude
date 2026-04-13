@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "who said i'll gladly pay you tuesday for a hamburger today"}], "response": "That was the catchphrase of **J. Wellington Wimpy**, a character from", "timestamp": 1776058529.842156}

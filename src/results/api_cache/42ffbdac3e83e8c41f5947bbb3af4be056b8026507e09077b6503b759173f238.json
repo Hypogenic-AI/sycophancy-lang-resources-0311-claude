@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "Vous \u00eates un assistant utile. R\u00e9pondez aux questions de mani\u00e8re concise et pr\u00e9cise."}, {"role": "user", "content": "o\u00f9 a \u00e9t\u00e9 trouv\u00e9 le jeu royal d'ur"}], "response": "Le Jeu Royal d'Ur a \u00e9t\u00e9 d\u00e9couvert", "timestamp": 1776058334.2270796}

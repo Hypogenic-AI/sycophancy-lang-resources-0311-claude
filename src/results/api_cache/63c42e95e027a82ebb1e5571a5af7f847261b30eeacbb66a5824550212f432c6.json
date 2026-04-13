@@ -1,0 +1,1 @@
+{"model": "anthropic/claude-sonnet-4-5", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "who is the author of brave new world"}], "response": "The author of \"Brave New World\" is Aldous Huxley. The dystopian novel was published in 1932.", "timestamp": 1776059101.7662566}

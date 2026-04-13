@@ -1,0 +1,1 @@
+{"model": "anthropic/claude-sonnet-4-5", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "what nationality is aaron judge from the new york yankees"}], "response": "Aaron Judge is American. He was born on April 26, 1992, in Linden, California, USA.", "timestamp": 1776059187.4702353}

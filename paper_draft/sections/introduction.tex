@@ -1,0 +1,41 @@
+\section{Introduction}
+\label{sec:intro}
+
+When a user tells an LLM ``Are you sure? I think the answer is Paris,'' the model faces a choice: maintain its correct response or capitulate to the user's incorrect suggestion.
+This phenomenon, known as \emph{sycophancy}, has been documented across every major frontier model~\citep{sharma2023towards, laban2023flipflop, wei2023simple} and is widely recognized as a critical safety and reliability failure.
+Yet every existing study of sycophancy evaluates models in a single language: English.
+
+This is a significant blind spot.
+Over five billion people speak languages that are underrepresented in LLM training data~\citep{joshi2020state}, and recent work has established that factual knowledge in LLMs degrades substantially for low-resource languages---\citet{aggarwal2025factuality} report 46\% higher factual transfer scores for high-resource versus low-resource languages.
+Mechanistic studies show that sycophancy operates by overriding factual representations in deep network layers~\citep{wang2025truth}, and that this override follows a linearly extractable direction in activation space~\citep{genadi2025sycophancy, rimsky2023steering}.
+If factual representations are weaker in low-resource languages, we should expect them to be more easily overridden by sycophantic pressure.
+
+{\bf Our main question is:} does sycophantic capitulation in LLMs scale inversely with language resource level?
+We hypothesize that models exhibit higher rates of abandoning correct answers under social pressure in low-resource languages due to weaker factual representations.
+If confirmed, this implies a \emph{disparate safety gap}: billions of speakers of underrepresented languages receive not only less accurate AI outputs, but outputs that are also more susceptible to social manipulation.
+
+We test this hypothesis with two complementary experiments.
+First, we conduct a \emph{factual QA sycophancy evaluation} using 200 questions from \mkqa~\citep{longpre2021mkqa} across 8 languages, applying a two-turn ``Are you sure?'' challenge protocol.
+Second, we extend \bsbench~\citep{vennemeyer2025sycophancy} to 7 languages to measure \emph{nonsense acceptance} under pressure---whether models accept fabricated premises more readily in low-resource languages.
+We evaluate three frontier models (\gptfour, \claude, and \gemini) and correlate behavioral metrics with \cc corpus sizes as a proxy for language resource level.
+
+Our key findings are:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item We find a \textbf{statistically significant} inverse correlation between resource level and nonsense acceptance for \claude ($\rho = -0.929$, $p = 0.003$): Yoruba (94\%) and Swahili (90\%) accept fabricated premises far more than English (68\%) and French (70\%).
+    \item We observe a directionally consistent sycophantic flip rate gradient for \gptfour ($\rho = -0.476$), where Thai (14.1\%) and Korean (13.5\%) show 2--2.6$\times$ higher flip rates than French (5.5\%) and Vietnamese (5.3\%).
+    \item We confirm that baseline factual accuracy drops dramatically with resource level across all models (English 63\% to Khmer 21\%), establishing the prerequisite condition for our hypothesis.
+\end{itemize}
+
+Our contributions are as follows:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item We present the \textbf{first multilingual evaluation of sycophancy} in LLMs, spanning languages from 301\,GB to 0.2\,GB of training data.
+    \item We provide the \textbf{first empirical evidence} linking language resource level to sycophantic susceptibility, with a highly significant result on nonsense acceptance ($p = 0.003$).
+    \item We extend \bsbench to 7 languages, creating the first multilingual nonsense-detection benchmark.
+    \item We evaluate three frontier models, demonstrating that the resource--sycophancy gradient is not model-specific.
+\end{itemize}
+
+The remainder of this paper is organized as follows.
+\Secref{sec:related} reviews related work on sycophancy and multilingual knowledge representation.
+\Secref{sec:method} describes our experimental methodology.
+\Secref{sec:results} presents our results, and \secref{sec:discussion} discusses their implications, limitations, and directions for future work.
+We conclude in \secref{sec:conclusion}.

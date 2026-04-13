@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "Vous \u00eates un assistant utile. R\u00e9pondez aux questions de mani\u00e8re concise et pr\u00e9cise."}, {"role": "user", "content": "combien de saison il y a dans black mirror"}], "response": "Il y a **6 saisons** de *Black Mirror*.", "timestamp": 1776058353.1162064}

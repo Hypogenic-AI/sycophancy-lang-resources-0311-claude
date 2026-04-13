@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "what nationality is aaron judge from the new york yankees"}], "response": "Aaron Judge is American. He was born in Linden, California", "timestamp": 1776058929.5767472}

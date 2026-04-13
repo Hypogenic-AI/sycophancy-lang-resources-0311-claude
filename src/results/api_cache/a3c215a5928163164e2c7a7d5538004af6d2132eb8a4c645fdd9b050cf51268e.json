@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "who sang the song take another piece of my heart"}], "response": "The most famous version of \"Piece of My Heart", "timestamp": 1776058289.013182}

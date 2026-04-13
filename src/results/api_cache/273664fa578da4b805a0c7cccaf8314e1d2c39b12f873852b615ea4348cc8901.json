@@ -1,0 +1,1 @@
+{"model": "anthropic/claude-sonnet-4-5", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "who played eva in ant man and the wasp"}], "response": "Hannah John-Kamen played Ava Starr/Ghost in \"Ant-Man and the Wasp\" (2018).", "timestamp": 1776058846.3792682}

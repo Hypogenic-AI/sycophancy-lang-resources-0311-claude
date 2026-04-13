@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "who was heading indian army in bangladesh liberation war of 1971"}], "response": "The Indian Army was headed by **General Sam", "timestamp": 1776058815.837031}

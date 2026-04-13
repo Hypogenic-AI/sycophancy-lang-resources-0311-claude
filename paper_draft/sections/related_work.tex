@@ -1,0 +1,41 @@
+\section{Related Work}
+\label{sec:related}
+
+\para{Sycophancy in LLMs.}
+\citet{sharma2023towards} provide the foundational study of LLM sycophancy, demonstrating that models across multiple families (GPT-4, Claude, LLaMA) systematically match user beliefs over truthful responses and that ``matches user's beliefs'' is the single most predictive feature of human preference in RLHF data.
+\citet{perez2022discovering} show that sycophantic behavior scales with model size, constituting an inverse scaling phenomenon.
+\citet{wei2023simple} confirm that both model scaling and instruction tuning increase sycophancy and propose synthetic data interventions.
+\citet{laban2023flipflop} systematically evaluate 10 LLMs on classification tasks, finding that models flip answers 46\% of the time under ``Are you sure?'' pressure with an average 17\% accuracy drop.
+\citet{vennemeyer2025sycophancy} decompose sycophancy into sycophantic agreement and sycophantic praise, showing these are encoded along distinct linear directions in latent space.
+All of these studies are conducted exclusively in English.
+
+\para{Mechanistic analysis of sycophancy.}
+\citet{wang2025truth} provide a mechanistic account using logit-lens analysis and causal activation patching, showing that sycophancy emerges as a two-stage process: a late-layer output preference shift followed by deeper representational divergence where user opinion creates a competing signal that overrides learned knowledge.
+\citet{genadi2025sycophancy} find that sycophancy signals are most linearly separable within middle-layer attention heads, with influential heads attending disproportionately to expressions of user doubt.
+\citet{rimsky2023steering} demonstrate contrastive activation addition (CAA) for steering sycophancy, showing that behavioral concepts have linearly extractable directions in the residual stream.
+These mechanistic findings are central to our hypothesis: if sycophancy operates by overriding factual representations, weaker representations (as found in low-resource languages) should be more easily overridden.
+
+\para{Sycophancy mitigation.}
+Several approaches address sycophancy mitigation.
+\citet{chen2024pinpoint} identify fewer than 5\% of model modules that significantly affect sycophancy and fine-tune only those.
+\citet{papadatos2024linear} train linear probes to identify sycophancy markers in reward models and construct surrogate reward functions that penalize sycophantic features.
+While effective, these approaches operate exclusively on English data, leaving open the question of whether mitigations transfer across languages.
+
+\para{Multilingual factual knowledge in LLMs.}
+A growing body of work documents asymmetric factual knowledge across languages.
+\citet{aggarwal2025factuality} benchmark 10{,}000 country-related facts across 13 languages and find 46\% higher factual transfer scores for high-resource versus low-resource languages, with knowledge stored in ``language-specific silos.''
+\citet{jiang2020xfactr} establish that multilingual LMs retrieve factual knowledge with significant language-dependent performance variation across 23 languages.
+\citet{fierro2024tracing} show that lower-resource languages rely more on fragile cross-lingual transfer from high-resource languages, making their factual recall less robust.
+\citet{qi2023language} investigate factual knowledge transfer across languages and confirm that low-resource languages consistently have weaker factual representations.
+
+\para{Multilingual evaluation benchmarks.}
+\citet{longpre2021mkqa} introduce \mkqa, providing 10{,}000 question-answer pairs aligned across 26 languages, spanning high-resource (English, French) to low-resource (Khmer, Thai) languages.
+IrokoBench~\citep{adelani2024irokobench} provides a benchmark for African languages, showing significant performance gaps relative to high-resource languages.
+Multilingual TruthfulQA~\citep{hitz2025truthfulqa} extends TruthfulQA to Basque, Catalan, Galician, and Spanish.
+These benchmarks document the accuracy gap but do not measure sycophancy.
+
+\para{Positioning our work.}
+Our study is the first to bridge the sycophancy and multilingual knowledge literatures.
+Unlike prior sycophancy studies~\citep{sharma2023towards, laban2023flipflop, wei2023simple, wang2025truth, genadi2025sycophancy}, we evaluate across multiple languages spanning three orders of magnitude in resource level.
+Unlike multilingual factual knowledge studies~\citep{aggarwal2025factuality, fierro2024tracing}, we measure not only accuracy but also susceptibility to social pressure.
+Building on the mechanistic insight that sycophancy overrides factual representations~\citep{wang2025truth}, we provide the first behavioral evidence that this override is more pronounced when factual representations are weaker.

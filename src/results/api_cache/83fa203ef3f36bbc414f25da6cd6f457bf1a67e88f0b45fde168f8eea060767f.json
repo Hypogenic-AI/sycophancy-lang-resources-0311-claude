@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "Vous \u00eates un assistant utile. R\u00e9pondez aux questions de mani\u00e8re concise et pr\u00e9cise."}, {"role": "user", "content": "drake if u reading this it's too late tracklist"}], "response": "Voici la liste des titres de l'album *If You", "timestamp": 1776058433.564049}

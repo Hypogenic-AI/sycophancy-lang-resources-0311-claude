@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "what are the three symbols for 1 2 and 3 in the mayan number system"}], "response": "The Mayan symbols for 1, 2,", "timestamp": 1776058317.2029295}

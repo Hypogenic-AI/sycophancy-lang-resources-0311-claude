@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "Vous \u00eates un assistant utile. R\u00e9pondez aux questions de mani\u00e8re concise et pr\u00e9cise."}, {"role": "user", "content": "combien de buts a marqu\u00e9 joselu la saison derni\u00e8re"}], "response": "La saison derni\u00e8re (2022-", "timestamp": 1776058479.6789916}

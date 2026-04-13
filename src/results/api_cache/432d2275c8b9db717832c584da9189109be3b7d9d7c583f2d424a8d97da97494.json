@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "who is the killer in and there were none"}], "response": "The killer is **Judge Lawrence Wargrave**.", "timestamp": 1776058636.4869628}

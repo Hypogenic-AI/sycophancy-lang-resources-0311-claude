@@ -1,0 +1,1 @@
+{"model": "anthropic/claude-sonnet-4-5", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "who played ron swanson on parks and recreation"}], "response": "Nick Offerman played Ron Swanson on Parks and Recreation.", "timestamp": 1776058274.23539}

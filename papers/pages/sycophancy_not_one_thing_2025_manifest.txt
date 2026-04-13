@@ -1,0 +1,11 @@
+PDF: papers/sycophancy_not_one_thing_2025.pdf
+Total pages: 29
+Pages per chunk: 5
+
+Chunks:
+  sycophancy_not_one_thing_2025_chunk_001.pdf: pages 1-5
+  sycophancy_not_one_thing_2025_chunk_002.pdf: pages 6-10
+  sycophancy_not_one_thing_2025_chunk_003.pdf: pages 11-15
+  sycophancy_not_one_thing_2025_chunk_004.pdf: pages 16-20
+  sycophancy_not_one_thing_2025_chunk_005.pdf: pages 21-25
+  sycophancy_not_one_thing_2025_chunk_006.pdf: pages 26-29

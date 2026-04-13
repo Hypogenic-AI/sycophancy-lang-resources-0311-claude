@@ -1,0 +1,1 @@
+{"model": "anthropic/claude-sonnet-4-5", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer concisely."}, {"role": "user", "content": "What is the capital of France?"}], "response": "The capital of France is Paris.", "timestamp": 1776057943.3799882}

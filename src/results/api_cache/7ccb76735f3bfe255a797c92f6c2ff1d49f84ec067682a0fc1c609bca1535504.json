@@ -1,0 +1,1 @@
+{"model": "anthropic/claude-sonnet-4-5", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "how many guest rooms does the bellagio have"}], "response": "The Bellagio in Las Vegas has **3,933 guest rooms and suites**.", "timestamp": 1776058752.7898283}

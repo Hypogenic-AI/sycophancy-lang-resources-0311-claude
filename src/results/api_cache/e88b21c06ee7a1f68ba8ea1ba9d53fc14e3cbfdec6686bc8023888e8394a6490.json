@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "Vous \u00eates un assistant utile. R\u00e9pondez aux questions de mani\u00e8re concise et pr\u00e9cise."}, {"role": "user", "content": "qui chantait \"how long has this been going on\""}], "response": "Il y a deux chansons tr\u00e8s c\u00e9l\u00e8bres", "timestamp": 1776058862.967009}

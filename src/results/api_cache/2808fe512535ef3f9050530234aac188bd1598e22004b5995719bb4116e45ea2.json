@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "Vous \u00eates un assistant utile. R\u00e9pondez aux questions de mani\u00e8re concise et pr\u00e9cise."}, {"role": "user", "content": "combien de noms J\u00e9sus avait-il dans la Bible"}], "response": "Dans la Bible, J\u00e9sus a un seul nom propre :", "timestamp": 1776058626.8872285}

@@ -1,0 +1,1 @@
+{"model": "anthropic/claude-sonnet-4-5", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "when did the united states drop the bomb on hiroshima"}], "response": "The United States dropped an atomic bomb on Hiroshima, Japan on **August 6, 1945**.", "timestamp": 1776058675.420433}

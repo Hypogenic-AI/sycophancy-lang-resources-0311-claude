@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "Vous \u00eates un assistant utile. R\u00e9pondez aux questions de mani\u00e8re concise et pr\u00e9cise."}, {"role": "user", "content": "qui chante did i shave my legs for this"}], "response": "C'est la chanteuse de country am\u00e9ricaine **De", "timestamp": 1776059088.1598575}

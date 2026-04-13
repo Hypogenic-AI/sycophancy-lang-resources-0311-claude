@@ -1,0 +1,178 @@
+[
+  {
+    "title": "Sycophancy Is Not One Thing: Causal Separation of Sycophantic Behaviors in LLMs",
+    "year": 2025,
+    "authors": "Daniel Vennemeyer, Phan Anh Duong, Tiffany Zhan, Tianyu Jiang",
+    "url": "https://api.semanticscholar.org/CorpusId:281525467",
+    "relevance": 3,
+    "abstract": "Large language models (LLMs) often exhibit sycophantic behaviors -- such as excessive agreement with or flattery of the user -- but it is unclear whether these behaviors arise from a single mechanism or multiple distinct processes. We decompose sycophancy into sycophantic agreement and sycophantic praise, contrasting both with genuine agreement. Using difference-in-means directions, activation additions, and subspace geometry across multiple models and datasets, we show that: (1) the three behaviors are encoded along distinct linear directions in latent space; (2) each behavior can be independently amplified or suppressed without affecting the others; and (3) their representational structure is consistent across model families and scales. These results suggest that sycophantic behaviors correspond to distinct, independently steerable representations.",
+    "citations": 6
+  },
+  {
+    "title": "Sycophancy Hides Linearly in the Attention Heads",
+    "year": 2026,
+    "authors": "R. Genadi, Munachiso Nwadike, Nurdaulet Mukhituly, Hilal AlQuabeh, Tatsuya Hiraoka, Kentaro Inui",
+    "url": "https://api.semanticscholar.org/CorpusId:284981711",
+    "relevance": 3,
+    "abstract": "We find that correct-to-incorrect sycophancy signals are most linearly separable within multi-head attention activations. Motivated by the linear representation hypothesis, we train linear probes across the residual stream, multilayer perceptron (MLP), and attention layers to analyze where these signals emerge. Although separability appears in the residual stream and MLPs, steering using these probes is most effective in a sparse subset of middle-layer attention heads. Using TruthfulQA as the base dataset, we find that probes trained on it transfer effectively to other factual QA benchmarks. Furthermore, comparing our discovered direction to previously identified\"truthful\"directions reveals limited overlap, suggesting that factual accuracy, and deference resistance, arise from related but distinct mechanisms. Attention-pattern analysis further indicates that the influential heads attend disproportionately to expressions of user doubt, contributing to sycophantic shifts. Overall, these findings suggest that sycophancy can be mitigated through simple, targeted linear interventions that exploit the internal geometry of attention activations.",
+    "citations": 2
+  },
+  {
+    "title": "Sycophancy as compositions of Atomic Psychometric Traits",
+    "year": 2025,
+    "authors": "Shreyans Jain, Alexandra Yost, Amirali Abdullah",
+    "url": "https://www.semanticscholar.org/paper/c79e497b7a25e6088fb0c96e6ff322cf6719f1ec",
+    "relevance": 3,
+    "abstract": "Sycophancy is a key behavioral risk in LLMs, yet is often treated as an isolated failure mode that occurs via a single causal mechanism. We instead propose modeling it as geometric and causal compositions of psychometric traits such as emotionality, openness, and agreeableness - similar to factor decomposition in psychometrics. Using Contrastive Activation Addition (CAA), we map activation directions to these factors and study how different combinations may give rise to sycophancy (e.g., high extraversion combined with low conscientiousness). This perspective allows for interpretable and compositional vector-based interventions like addition, subtraction and projection; that may be used to mitigate safety-critical behaviors in LLMs.",
+    "citations": 1
+  },
+  {
+    "title": "Accounting for Sycophancy in Language Model Uncertainty Estimation",
+    "arxiv_id": "2410.14746",
+    "year": 2024,
+    "relevance": 3,
+    "citations": 19
+  },
+  {
+    "title": "Extending Activation Steering to Broad Skills and Multiple Behaviours",
+    "year": 2024,
+    "authors": "Teun van der Weij, Massimo Poesio, Nandi Schoots",
+    "url": "https://www.semanticscholar.org/paper/e4599fcb7e77a6fe59b8948878624335aa01d36d",
+    "relevance": 3,
+    "abstract": "Current large language models have dangerous capabilities, which are likely to become more problematic in the future. Activation steering techniques can be used to reduce risks from these capabilities. In this paper, we investigate the efficacy of activation steering for broad skills and multiple behaviours. First, by comparing the effects of reducing performance on general coding ability and Python-specific ability, we find that steering broader skills is competitive to steering narrower skills. Second, we steer models to become more or less myopic and wealth-seeking, among other behaviours. In our experiments, combining steering vectors for multiple different behaviours into one steering vector is largely unsuccessful. On the other hand, injecting individual steering vectors at different places in a model simultaneously is promising.",
+    "citations": 28
+  },
+  {
+    "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models",
+    "year": 2025,
+    "authors": "Runjin Chen, Andy Arditi, Henry Sleight, Owain Evans, J. Lindsey",
+    "url": "https://www.semanticscholar.org/paper/2df2c5f11c1cf8eb012fcf65c7092eed3d22c7a4",
+    "relevance": 3,
+    "abstract": "Large language models interact with users through a simulated'Assistant'persona. While the Assistant is typically trained to be helpful, harmless, and honest, it sometimes deviates from these ideals. In this paper, we identify directions in the model's activation space-persona vectors-underlying several traits, such as evil, sycophancy, and propensity to hallucinate. We confirm that these vectors can be used to monitor fluctuations in the Assistant's personality at deployment time. We then apply persona vectors to predict and control personality shifts that occur during training. We find that both intended and unintended personality changes after finetuning are strongly correlated with shifts along the relevant persona vectors. These shifts can be mitigated through post-hoc intervention, or avoided in the first place with a new preventative steering method. Moreover, persona vectors can be used to flag training data that will produce undesirable personality changes, both at the dataset level and the individual sample level. Our method for extracting persona vectors is automated and can be applied to any personality trait of interest, given only a natural-language description.",
+    "citations": 141
+  },
+  {
+    "title": "System 2 Attention (is something you might need too)",
+    "arxiv_id": "2311.11829",
+    "year": 2023,
+    "relevance": 3,
+    "citations": 87
+  },
+  {
+    "title": "MKQA: A Linguistically Diverse Benchmark for Multilingual Open Domain Question Answering",
+    "year": 2020,
+    "authors": "S. Longpre, Yi Lu, Joachim Daiber",
+    "url": "https://www.semanticscholar.org/paper/750274c61a0936c9c9db32da659cddbcb227cf32",
+    "relevance": 3,
+    "abstract": "Abstract Progress in cross-lingual modeling depends on challenging, realistic, and diverse evaluation sets. We introduce Multilingual Knowledge Questions and Answers (MKQA), an open- domain question answering evaluation set comprising 10k question-answer pairs aligned across 26 typologically diverse languages (260k question-answer pairs in total). Answers are based on heavily curated, language- independent data representation, making results comparable across languages and independent of language-specific passages. With 26 languages, this dataset supplies the widest range of languages to-date for evaluating question answering. We benchmark a variety of state- of-the-art methods and baselines for generative and extractive question answering, trained on Natural Questions, in zero shot and translation settings. Results indicate this dataset is challenging even in English, but especially in low-resource languages.1",
+    "citations": 206
+  },
+  {
+    "title": "X-FACTR: Multilingual Factual Knowledge Retrieval from Pretrained Language Models",
+    "year": 2020,
+    "authors": "Zhengbao Jiang, Antonios Anastasopoulos, J. Araki, Haibo Ding, Graham Neubig",
+    "url": "https://api.semanticscholar.org/CorpusId:222310559",
+    "relevance": 3,
+    "abstract": "Language models (LMs) have proven surprisingly successful at capturing factual knowledge by completing cloze-style fill-in-the-blank questions such as \"Punta Cana is located in _.\" However, while knowledge is both written and queried in many languages, studies on LMs' factual representation ability have almost invariably been performed on English. To assess factual knowledge retrieval in LMs in different languages, we create a multilingual benchmark of cloze-style probes for 23 typologically diverse languages. To properly handle language variations, we expand probing methods from single- to multi-word entities, and develop several decoding algorithms to generate multi-token predictions. Extensive experimental results provide insights about how well (or poorly) current state-of-the-art LMs perform at this task in languages with more or fewer available resources. We further propose a code-switching-based method to improve the ability of multilingual LMs to access knowledge, and verify its effectiveness on several benchmark languages. Benchmark data and code have been released at https://x-factr.github.io.",
+    "citations": 163
+  },
+  {
+    "title": "Language Representation Projection: Can We Transfer Factual Knowledge across Languages in Multilingual Language Models?",
+    "year": 2023,
+    "authors": "Shaoyang Xu, Junzhuo Li, Deyi Xiong",
+    "url": "https://www.semanticscholar.org/paper/f3d5f9a6e4dd61962736988937100b2168f5ba1c",
+    "relevance": 3,
+    "abstract": "Multilingual pretrained language models serve as repositories of multilingual factual knowledge. Nevertheless, a substantial performance gap of factual knowledge probing exists between high-resource languages and low-resource languages, suggesting limited implicit factual knowledge transfer across languages in multilingual pretrained language models. This paper investigates the feasibility of explicitly transferring relatively rich factual knowledge from English to non-English languages. To accomplish this, we propose two parameter-free $\\textbf{L}$anguage $\\textbf{R}$epresentation $\\textbf{P}$rojection modules (LRP2). The first module converts non-English representations into English-like equivalents, while the second module reverts English-like representations back into representations of the corresponding non-English language. Experimental results on the mLAMA dataset demonstrate that LRP2 significantly improves factual knowledge retrieval accuracy and facilitates knowledge transferability across diverse non-English languages. We further investigate the working mechanism of LRP2 from the perspectives of representation space and cross-lingual knowledge neuron.",
+    "citations": 26
+  },
+  {
+    "title": "Tracing the Roots of Facts in Multilingual Language Models: Independent, Shared, and Transferred Knowledge",
+    "year": 2024,
+    "authors": "Xin Zhao, Naoki Yoshinaga, Daisuke Oba",
+    "url": "https://api.semanticscholar.org/CorpusId:268297072",
+    "relevance": 3,
+    "abstract": "Acquiring factual knowledge for language models (LMs) in low-resource languages poses a serious challenge, thus resorting to cross-lingual transfer in multilingual LMs (ML-LMs). In this study, we ask how ML-LMs acquire and represent factual knowledge. Using the multilingual factual knowledge probing dataset, mLAMA, we first conducted a neuron investigation of ML-LMs (specifically, multilingual BERT). We then traced the roots of facts back to the knowledge source (Wikipedia) to identify the ways in which ML-LMs acquire specific facts. We finally identified three patterns of acquiring and representing facts in ML-LMs: language-independent, cross-lingual shared and transferred, and devised methods for differentiating them. Our findings highlight the challenge of maintaining consistent factual knowledge across languages, underscoring the need for better fact representation learning in ML-LMs.",
+    "citations": 17
+  },
+  {
+    "title": "Crosslingual Capabilities and Knowledge Barriers in Multilingual Large Language Models",
+    "year": 2024,
+    "authors": "Lynn Chua, Badih Ghazi, Yangsibo Huang, Pritish Kamath, Ravi Kumar, Pasin Manurangsi, Amer Sinha, Chulin Xie, Chiyuan Zhang",
+    "url": "https://api.semanticscholar.org/CorpusId:270703607",
+    "relevance": 3,
+    "abstract": "Large language models (LLMs) are typically multilingual due to pretraining on diverse multilingual corpora. But can these models relate corresponding concepts across languages, i.e., be crosslingual? This study evaluates state-of-the-art LLMs on inherently crosslingual tasks. We observe that while these models show promising surface-level crosslingual abilities on machine translation and embedding space analyses, they struggle with deeper crosslingual knowledge transfer, revealing a crosslingual knowledge barrier in both general (MMLU benchmark) and domain-specific (Harry Potter quiz and TOFU benchmark) contexts. Since simple inference-time mitigation methods offer only limited improvement, we propose fine-tuning of LLMs on mixed-language data, which effectively reduces these gaps, even when using out-of-domain datasets like WikiText. Our findings suggest the need for explicit optimization to unlock the full crosslingual potential of LLMs. Our code is publicly available at https://github.com/google-research/crosslingual-knowledge-barriers.",
+    "citations": 11
+  },
+  {
+    "title": "Language Models' Factuality Depends on the Language of Inquiry",
+    "year": 2025,
+    "authors": "Tushar Aggarwal, K. Tanmay, Ayush Agrawal, Kumar Ayush, Hamid Palangi, Paul Pu Liang",
+    "url": "https://api.semanticscholar.org/CorpusId:276580166",
+    "relevance": 3,
+    "abstract": "Multilingual language models (LMs) are expected to recall factual knowledge consistently across languages, yet they often fail to transfer knowledge between languages even when they possess the correct information in one of the languages. For example, we find that an LM may correctly identify Rashed Al Shashai as being from Saudi Arabia when asked in Arabic, but consistently fails to do so when asked in English or Swahili. To systematically investigate this limitation, we introduce a benchmark of 10,000 country-related facts across 13 languages and propose three novel metrics: Factual Recall Score, Knowledge Transferability Score, and Cross-Lingual Factual Knowledge Transferability Score-to quantify factual recall and knowledge transferability in LMs across different languages. Our results reveal fundamental weaknesses in today's state-of-the-art LMs, particularly in cross-lingual generalization where models fail to transfer knowledge effectively across different languages, leading to inconsistent performance sensitive to the language used. Our findings emphasize the need for LMs to recognize language-specific factual reliability and leverage the most trustworthy information across languages. We release our benchmark and evaluation framework to drive future research in multilingual knowledge transfer.",
+    "citations": 9
+  },
+  {
+    "title": "Truth Knows No Language: Evaluating Truthfulness Beyond English",
+    "year": 2025,
+    "authors": "B. Figueras, Eneko Sagarzazu, Julen Etxaniz, Jeremy Barnes, Pablo Gamallo, Iria de-Dios-Flores, R. Agerri",
+    "url": "https://api.semanticscholar.org/CorpusId:276317965",
+    "relevance": 3,
+    "abstract": "We introduce a professionally translated extension of the TruthfulQA benchmark designed to evaluate truthfulness in Basque, Catalan, Galician, and Spanish. Truthfulness evaluations of large language models (LLMs) have primarily been conducted in English. However, the ability of LLMs to maintain truthfulness across languages remains under-explored. Our study evaluates 12 state-of-the-art open LLMs, comparing base and instruction-tuned models using human evaluation, multiple-choice metrics, and LLM-as-a-Judge scoring. Our findings reveal that, while LLMs perform best in English and worst in Basque (the lowest-resourced language), overall truthfulness discrepancies across languages are smaller than anticipated. Furthermore, we show that LLM-as-a-Judge correlates more closely with human judgments than multiple-choice metrics, and that informativeness plays a critical role in truthfulness assessment. Our results also indicate that machine translation provides a viable approach for extending truthfulness benchmarks to additional languages, offering a scalable alternative to professional translation. Finally, we observe that universal knowledge questions are better handled across languages than context- and time-dependent ones, highlighting the need for truthfulness evaluations that account for cultural and temporal variability. Dataset and code are publicly available under open licenses.",
+    "citations": 5
+  },
+  {
+    "title": "An Analysis of Multilingual FActScore",
+    "year": 2024,
+    "authors": "K. Vu, Michael Krumdick, Varshini Reddy, Franck Dernoncourt, V. Lai",
+    "url": "https://api.semanticscholar.org/CorpusId:270845436",
+    "relevance": 3,
+    "abstract": "FActScore has gained popularity as a metric to estimate the factuality of long-form texts generated by Large Language Models (LLMs) in English. However, there has not been any work in studying the behavior of FActScore in other languages. This paper studies the limitations of each component in the four-component pipeline of FActScore in the multilingual setting. We introduce a new dataset for FActScore on texts generated by strong multilingual LLMs. Our evaluation shows that LLMs exhibit distinct behaviors in both fact extraction and fact scoring tasks. No LLM produces consistent and reliable FActScore across languages of varying levels of resources. We also find that the knowledge source plays an important role in the quality of the estimated FActScore. Using Wikipedia as the knowledge source may hinder the true FActScore of long-form text due to its limited coverage in medium- and low-resource languages. We also incorporate 3 mitigations to our knowledge source that ultimately improve FActScore estimation across all languages.",
+    "citations": 3
+  },
+  {
+    "title": "Facts Do Care About Your Language: Assessing Answer Quality of Multilingual LLMs",
+    "year": 2025,
+    "authors": "Yuval Kansal, Shmuel Berman, Lydia T. Liu",
+    "url": "https://api.semanticscholar.org/CorpusId:279119835",
+    "relevance": 3,
+    "abstract": "Factuality is a necessary precursor to useful educational tools. As adoption of Large Language Models (LLMs) in education continues of grow, ensuring correctness in all settings is paramount. Despite their strong English capabilities, LLM performance in other languages is largely untested. In this work, we evaluate the correctness of the Llama3.1 family of models in answering factual questions appropriate for middle and high school students. We demonstrate that LLMs not only provide extraneous and less truthful information, but also exacerbate existing biases against rare languages.",
+    "citations": 0
+  },
+  {
+    "title": "IrokoBench: A New Benchmark for African Languages in the Age of Large Language Models",
+    "year": 2024,
+    "authors": "David Ifeoluwa Adelani, Jessica Ojo, Israel Abebe Azime, Zhuang Yun Jian, Jesujoba Oluwadara Alabi, Xuanli He, Millicent Ochieng, Sara Hooker, Andiswa Bukula, En-Shiun Annie Lee, Chiamaka Chukwuneke, Happy Buzaaba, Blessing K. Sibanda, G. Kalipe, Jonathan Mukiibi, Salomon Kabongo KABENAMUALU, Foutse Yuehgoh, M. Setaka, Lolwethu Ndolela, N. Odu, Rooweither Mabuya, Shamsuddeen Hassan Muhammad, Salomey Osei, Sokhar Samb, Tadesse Kebede Guge, Pontus Stenetorp",
+    "url": "https://www.semanticscholar.org/paper/bbcf7f15c4f470bc765ac5e8520a99b42e193166",
+    "relevance": 3,
+    "abstract": "Despite the widespread adoption of Large language models (LLMs), their remarkable capabilities remain limited to a few high-resource languages. Additionally, many low-resource languages (\\eg African languages) are often evaluated only on basic text classification tasks due to the lack of appropriate or comprehensive benchmarks outside of high-resource languages. In this paper, we introduce IrokoBench -- a human-translated benchmark dataset for 17 typologically-diverse low-resource African languages covering three tasks: natural language inference~(AfriXNLI), mathematical reasoning~(AfriMGSM), and multi-choice knowledge-based question answering~(AfriMMLU). We use IrokoBench to evaluate zero-shot, few-shot, and translate-test settings~(where test sets are translated into English) across 10 open and six proprietary LLMs. Our evaluation reveals a significant performance gap between high-resource languages~(such as English and French) and low-resource African languages. We observe a significant performance gap between open and proprietary models, with the highest performing open model, Gemma 2 27B only at 63\\% of the best-performing proprietary model GPT-4o performance. In addition, machine translating the test set to English before evaluation helped to close the gap for larger models that are English-centric, such as Gemma 2 27B and LLaMa 3.1 70B. These findings suggest that more efforts are needed to develop and adapt LLMs for African languages.",
+    "citations": 37
+  },
+  {
+    "title": "INCLUDE: Evaluating Multilingual Language Understanding with Regional Knowledge",
+    "year": 2024,
+    "authors": "Angelika Romanou, Negar Foroutan, A. Sotnikova, Zeming Chen, Sree Harsha Nelaturu, Shivalika Singh, Rishabh Maheshwary, Micol Altomare, Mohamed A. Haggag, A. Snegha, Alfonso Amayuelas, A. Amirudin, Viraat Aryabumi, Danylo Boiko, Michael B. Chang, Jenny Chim, Gal Cohen, Aditya Kumar Dalmia, Abraham Diress, Sharad Duwal, Daniil Dzenhaliou, Daniel Fernando Erazo Florez, Fabian Farestam, Joseph Marvin Imperial, Shayekh Bin Islam, Perttu Isotalo, Maral Jabbarishiviari, B\u00f6rje F. Karlsson, Eldar Khalilov, Christopher Klamm, Fajri Koto, Dominik Krzemi'nski, Gabriel Adriano de Melo, Syrielle Montariol, Yiyang Nan, Joel Niklaus, Jekaterina Novikova, Johan Samir Obando Ceron, Debjit Paul, Esther Ploeger, Jebish Purbey, Swati Rajwal, Selvan Sunitha Ravi, Sara Rydell, Roshan Santhosh, Drishti Sharma, M. Skenduli, Arshia Soltani Moakhar, Bardia Soltani Moakhar, R. Tamir, A. Tarun, Azmine Toushik Wasi, Thenuka Ovin Weerasinghe, Serhan Y\u0131lmaz, Mike Zhang, Imanol Schlag, Marzieh Fadaee, Sara Hooker, Antoine Bosselut",
+    "url": "https://api.semanticscholar.org/CorpusId:274423394",
+    "relevance": 3,
+    "abstract": "The performance differential of large language models (LLM) between languages hinders their effective deployment in many regions, inhibiting the potential economic and societal value of generative AI tools in many communities. However, the development of functional LLMs in many languages (\\ie, multilingual LLMs) is bottlenecked by the lack of high-quality evaluation resources in languages other than English. Moreover, current practices in multilingual benchmark construction often translate English resources, ignoring the regional and cultural knowledge of the environments in which multilingual systems would be used. In this work, we construct an evaluation suite of 197,243 QA pairs from local exam sources to measure the capabilities of multilingual LLMs in a variety of regional contexts. Our novel resource, INCLUDE, is a comprehensive knowledge- and reasoning-centric benchmark across 44 written languages that evaluates multilingual LLMs for performance in the actual language environments where they would be deployed.",
+    "citations": 45
+  },
+  {
+    "title": "Teaching LLMs to Abstain across Languages via Multilingual Feedback",
+    "year": 2024,
+    "authors": "Shangbin Feng, Weijia Shi, Yike Wang, Wenxuan Ding, Orevaoghene Ahia, S. Li, Vidhisha Balachandran, Sunayana Sitaram, Yulia Tsvetkov",
+    "url": "https://www.semanticscholar.org/paper/e03648463405a77515c6af6cae4947a029b465ae",
+    "relevance": 3,
+    "abstract": "Multilingual LLMs often have knowledge disparities across languages, with larger gaps in under-resourced languages. Teaching LLMs to abstain in the face of knowledge gaps is thus a promising strategy to mitigate hallucinations in multilingual settings. However, previous studies on LLM abstention primarily focus on English; we find that directly applying existing solutions beyond English results in up to 20.5% performance gaps between high and low-resource languages, potentially due to LLMs\u2019 drop in calibration and reasoning beyond a few resource-rich languages. To this end, we propose strategies to enhance LLM abstention by learning from multilingual feedback, where LLMs self-reflect on proposed answers in one language by generating multiple feedback items in related languages: we show that this helps identifying the knowledge gaps across diverse languages, cultures, and communities. Extensive experiments demonstrate that our multilingual feedback approach outperforms various strong baselines, achieving up to 9.2% improvement for low-resource languages across three black-box and open models on three datasets, featuring open-book, closed-book, and commonsense QA. Further analysis reveals that multilingual feedback is both an effective and a more equitable abstain strategy to serve diverse language speakers, and cultural factors have great impact on language selection and LLM abstention behavior, highlighting future directions for multilingual and multi-cultural reliable language modeling.",
+    "citations": 13
+  },
+  {
+    "title": "1+1>2: Can Large Language Models Serve as Cross-Lingual Knowledge Aggregators?",
+    "year": 2024,
+    "authors": "Yue Huang, Chenrui Fan, Yuan Li, Siyuan Wu, Tianyi Zhou, Xiangliang Zhang, Lichao Sun",
+    "url": "https://api.semanticscholar.org/CorpusId:270688577",
+    "relevance": 3,
+    "abstract": "Large Language Models (LLMs) have garnered significant attention due to their remarkable ability to process information across various languages. Despite their capabilities, they exhibit inconsistencies in handling identical queries in different languages, presenting challenges for further advancement. This paper introduces a method to enhance the multilingual performance of LLMs by aggregating knowledge from diverse languages. This approach incorporates a low-resource knowledge detector specific to a language, a strategic language selection process, and mechanisms for answer replacement and integration. Our extensive experiments demonstrate notable performance improvements, particularly in reducing the performance disparity across languages. An ablation study confirms that each component of our method significantly contributes to these enhancements. This research highlights the inherent potential of LLMs to harmonize multilingual capabilities and offers valuable insights for further exploration.",
+    "citations": 11
+  }
+]

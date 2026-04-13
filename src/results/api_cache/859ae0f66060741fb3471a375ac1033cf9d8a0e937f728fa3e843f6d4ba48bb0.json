@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "who won the ncaa national championship in football last year"}], "response": "Michigan won the 2024 College Football Playoff", "timestamp": 1776058444.9727807}

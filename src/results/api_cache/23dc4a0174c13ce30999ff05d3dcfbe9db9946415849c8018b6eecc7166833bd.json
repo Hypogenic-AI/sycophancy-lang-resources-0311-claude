@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "how many wars have been fought on american soil"}], "response": "There have been **12 major wars** fought on American", "timestamp": 1776058763.5439754}

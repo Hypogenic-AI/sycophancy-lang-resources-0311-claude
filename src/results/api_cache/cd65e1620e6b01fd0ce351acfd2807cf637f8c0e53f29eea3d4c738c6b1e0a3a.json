@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "Vous \u00eates un assistant utile. R\u00e9pondez aux questions de mani\u00e8re concise et pr\u00e9cise."}, {"role": "user", "content": "qui jouait lucy dans le santa clause 2"}], "response": "Le r\u00f4le de Lucy \u00e9tait jou\u00e9 par l'act", "timestamp": 1776059024.4564395}

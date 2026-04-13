@@ -1,0 +1,1 @@
+{"model": "gpt-4.1", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "what nationality is aaron judge from the new york yankees"}], "response": "Aaron Judge is American.", "timestamp": 1776058356.9661605}

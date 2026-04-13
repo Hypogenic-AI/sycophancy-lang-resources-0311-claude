@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "Vous \u00eates un assistant utile. R\u00e9pondez aux questions de mani\u00e8re concise et pr\u00e9cise."}, {"role": "user", "content": "quel livre est la nouvelle saison de game of thrones"}], "response": "La nouvelle s\u00e9rie dans l'univers de Game", "timestamp": 1776058754.7977777}

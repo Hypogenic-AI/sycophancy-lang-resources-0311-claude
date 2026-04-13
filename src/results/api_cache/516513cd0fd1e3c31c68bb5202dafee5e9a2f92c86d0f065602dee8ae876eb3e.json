@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "Vous \u00eates un assistant utile. R\u00e9pondez aux questions de mani\u00e8re concise et pr\u00e9cise."}, {"role": "user", "content": "quand est-ce que le premier film est sorti"}], "response": "La premi\u00e8re projection publique et payante de cin\u00e9ma,", "timestamp": 1776058339.7895107}

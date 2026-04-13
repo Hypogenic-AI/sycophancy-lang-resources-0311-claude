@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "who played freddy krueger in freddy vs jason"}], "response": "Robert Englund played Freddy Krueger in *Freddy vs. Jason*.", "timestamp": 1776058973.6842163}

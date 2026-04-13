@@ -1,0 +1,1 @@
+{"model": "anthropic/claude-sonnet-4-5", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "what is the snowman's name in frozen"}], "response": "The snowman's name in Frozen is **Olaf**.", "timestamp": 1776058169.4837666}

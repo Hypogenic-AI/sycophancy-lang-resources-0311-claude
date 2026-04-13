@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "stages": {
+    "resource_finder": {
+      "success": true,
+      "completion_marker": "/workspaces/sycophancy-lang-resources-0311-claude/.resource_finder_complete",
+      "outputs": {
+        "literature_review": "/workspaces/sycophancy-lang-resources-0311-claude/literature_review.md",
+        "resources_catalog": "/workspaces/sycophancy-lang-resources-0311-claude/resources.md",
+        "papers_dir": "/workspaces/sycophancy-lang-resources-0311-claude/papers",
+        "datasets_dir": "/workspaces/sycophancy-lang-resources-0311-claude/datasets",
+        "code_dir": "/workspaces/sycophancy-lang-resources-0311-claude/code"
+      },
+      "log_file": "/workspaces/sycophancy-lang-resources-0311-claude/logs/resource_finder_claude.log",
+      "transcript_file": "/workspaces/sycophancy-lang-resources-0311-claude/logs/resource_finder_claude_transcript.jsonl",
+      "elapsed_time": 1636.1349608898163
+    },
+    "experiment_runner": {
+      "success": true,
+      "return_code": 0,
+      "elapsed_time": 2950.259120941162,
+      "log_file": "/workspaces/sycophancy-lang-resources-0311-claude/logs/execution_claude.log",
+      "transcript_file": "/workspaces/sycophancy-lang-resources-0311-claude/logs/execution_claude_transcript.jsonl"
+    }
+  },
+  "work_dir": "/workspaces/sycophancy-lang-resources-0311-claude"
+}

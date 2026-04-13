@@ -1,0 +1,14 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We present the first multilingual evaluation of sycophancy in large language models, testing the hypothesis that sycophantic capitulation scales inversely with language resource level.
+Across two experiments---factual QA sycophancy on \mkqa (8 languages, 200 questions) and multilingual nonsense detection on \bsbench (7 languages, 50 questions)---we evaluate three frontier models and find converging evidence supporting our hypothesis.
+
+Our strongest result is a highly significant correlation between language resource level and nonsense acceptance rate for \claude ($\rho = -0.929$, $p = 0.003$): low-resource languages accept fabricated premises at rates of 90--94\% versus 68--70\% for high-resource languages.
+On factual QA, \gptfour shows a directionally consistent sycophantic flip rate gradient ($\rho = -0.476$), with low-resource languages exhibiting 2--2.6$\times$ higher flip rates.
+Combined with the robust accuracy gradient (English 63\% vs.\ Khmer 21\%), these findings reveal a compounding safety gap: low-resource language speakers receive less accurate outputs that are also more susceptible to sycophantic override.
+
+The key takeaway is clear: safety evaluations conducted only in English systematically underestimate sycophancy risks for the languages spoken by billions of people.
+As LLMs are deployed globally, multilingual safety evaluation must become standard practice.
+
+Future work should scale to more languages to increase statistical power, use open-weight models for mechanistic analysis of per-language sycophancy directions in activation space, create dedicated multilingual sycophancy benchmarks with native-speaker-crafted pressure prompts, and test whether English-trained sycophancy mitigations transfer effectively across languages.

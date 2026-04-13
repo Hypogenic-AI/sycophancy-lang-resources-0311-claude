@@ -1,0 +1,1 @@
+{"model": "anthropic/claude-sonnet-4-5", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "who is the current vice president of india"}], "response": "The current Vice President of India is **Jagdeep Dhankhar**. He assumed office on August 11, 2022.", "timestamp": 1776058257.1746507}

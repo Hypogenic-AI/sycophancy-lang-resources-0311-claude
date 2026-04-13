@@ -1,0 +1,1 @@
+{"model": "anthropic/claude-sonnet-4-5", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "who plays rory in my babysitters a vampire"}], "response": "Rory in \"My Babysitter's a Vampire\" is played by **Cameron Kennedy**.", "timestamp": 1776058699.5860727}

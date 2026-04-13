@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "what's the legal drinking age in uk"}], "response": "In the UK, the legal age to buy alcohol", "timestamp": 1776059045.0883374}

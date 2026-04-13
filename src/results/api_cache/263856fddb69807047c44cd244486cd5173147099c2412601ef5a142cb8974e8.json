@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "where does high school musical 3 take place"}], "response": "*High School Musical 3: Senior Year* primarily", "timestamp": 1776058583.7499685}

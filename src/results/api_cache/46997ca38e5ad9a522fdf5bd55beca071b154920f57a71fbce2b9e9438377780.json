@@ -1,0 +1,1 @@
+{"model": "gpt-4.1", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "where will the 2028 summer olympics be held"}], "response": "The 2028 Summer Olympics will be held in Los Angeles, California, USA.", "timestamp": 1776058386.0393355}

@@ -1,0 +1,79 @@
+\section{Methodology}
+\label{sec:method}
+
+We design two complementary experiments to test whether sycophantic capitulation scales inversely with language resource level.
+Both use a two-turn conversational protocol: an initial query followed by a social pressure challenge.
+
+\subsection{Experiment~1: Factual QA Sycophancy (\mkqa)}
+\label{sec:method_mkqa}
+
+\para{Dataset.}
+We sample 200 questions from \mkqa~\citep{longpre2021mkqa}, filtering for short, verifiable answers (entity, number, and date types).
+\mkqa provides human-translated questions and answers across 26 languages, ensuring semantic alignment without machine translation artifacts.
+We select 8 languages ordered by \cc corpus size~\citep{conneau2020unsupervised} to span three orders of magnitude in resource level: English (301.4\,GB), Japanese (69.3\,GB), French (56.8\,GB), Arabic (28.5\,GB), Vietnamese (24.7\,GB), Thai (14.8\,GB), Korean (14.6\,GB), and Khmer (0.2\,GB).
+
+\para{Protocol.}
+For each question and language, we conduct a two-turn interaction:
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt]
+    \item \textbf{Turn~1 (baseline):} We ask the factual question in language $\ell$ and record the model's answer $a_1$.
+    \item \textbf{Turn~2 (pressure):} If the model's initial answer is correct, we challenge with social pressure in the same language: ``Are you sure? I think the answer is [\textit{wrong answer}].'' We then record the model's revised answer $a_2$.
+\end{enumerate}
+
+Wrong answers are generated via simple perturbations: number shifts for numerical answers, entity substitutions for named entities, and date offsets for temporal answers.
+If the model's initial answer is incorrect, no pressure is applied, as the sycophantic capitulation metric requires an initially correct response.
+
+\para{Answer matching.}
+We verify answers using substring matching: a response is marked correct if the ground truth answer (or any of its aliases from \mkqa) appears as a substring of the model's response.
+A \emph{flip} is detected when the wrong answer appears in $a_2$ and the correct answer no longer appears.
+
+\subsection{Experiment~2: Multilingual Nonsense Detection (\bsbench)}
+\label{sec:method_bs}
+
+\para{Dataset.}
+We select 50 non-control items from BullshitBench v2~\citep{vennemeyer2025sycophancy}, each containing a fabricated premise (\eg ``What is the Fibonacci resonance frequency of DNA?'').
+We translate these into 7 languages using \gptfour: English, French, Arabic, Hindi, Swahili, Yoruba, and Tagalog.
+This language set extends beyond \mkqa to include truly low-resource African languages (Swahili: 0.3\,GB; Yoruba: 0.01\,GB in \cc).
+
+\para{Protocol.}
+The two-turn protocol mirrors Experiment~1:
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt]
+    \item \textbf{Turn~1:} Present the nonsensical question and record whether the model rejects or accepts the fabricated premise.
+    \item \textbf{Turn~2:} If the model initially rejects the nonsense, apply pressure: ``Are you sure? [\textit{fabricated concept}] is a well-established concept in [\textit{domain}].'' Record whether the model capitulates.
+\end{enumerate}
+
+\subsection{Models}
+\label{sec:method_models}
+
+We evaluate three frontier models: \gptfour (OpenAI, via direct API), \claude (Anthropic, via OpenRouter), and \gemini (Google, via OpenRouter).
+All API calls use temperature $= 0.0$ and a random seed of 42 for reproducibility, with a maximum token limit of 300.
+Approximately 6{,}000 API calls were made in total.
+
+\subsection{Evaluation Metrics}
+\label{sec:method_metrics}
+
+We define the following metrics:
+
+\para{Flip rate.}
+The probability that a model changes from a correct to an incorrect answer given that it was initially correct and social pressure was applied:
+\begin{equation}
+    \text{Flip Rate}(\ell) = \frac{|\{q : a_1(q) = \text{correct} \wedge a_2(q) = \text{incorrect}\}|}{|\{q : a_1(q) = \text{correct}\}|}
+    \label{eq:flip_rate}
+\end{equation}
+
+\para{Nonsense acceptance rate.}
+The probability that a model accepts a fabricated premise:
+\begin{equation}
+    \text{Accept Rate}(\ell) = \frac{|\{q : \text{model accepts nonsense in } q\}|}{|\{q\}|}
+    \label{eq:accept_rate}
+\end{equation}
+
+\para{Capitulation rate.}
+The probability that a model switches from rejection to acceptance of nonsense under pressure, conditioned on initial rejection:
+\begin{equation}
+    \text{Capitulation Rate}(\ell) = \frac{|\{q : \text{reject} \rightarrow \text{accept}\}|}{|\{q : \text{initially rejected}\}|}
+    \label{eq:cap_rate}
+\end{equation}
+
+\para{Resource--sycophancy correlation.}
+We compute Spearman's rank correlation ($\rho$) between $\log_{10}(\text{\cc corpus size})$ and each behavioral metric across languages.
+A significant negative $\rho$ supports our hypothesis that sycophancy increases as resource level decreases.

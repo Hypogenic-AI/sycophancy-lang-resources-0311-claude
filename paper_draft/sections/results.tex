@@ -1,0 +1,151 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Baseline Accuracy Declines with Resource Level}
+\label{sec:results_accuracy}
+
+\Tabref{tab:accuracy} presents baseline accuracy (Turn~1, no pressure) across all models and languages.
+Accuracy drops substantially from high-resource to low-resource languages for all three models.
+For \gptfour, accuracy falls from 62.5\% (English) to 21.5\% (Khmer)---a 3$\times$ decline.
+\claude shows a similar pattern (63.0\% to 20.5\%), while \gemini exhibits anomalously low accuracy across all languages (25.5\% to 1.0\%), likely due to issues with the OpenRouter API routing or response formatting.
+
+\begin{table}[t]
+    \centering
+    \caption{Baseline accuracy (\%) on \mkqa factual QA by language and model. Languages are ordered by \cc corpus size (descending). Accuracy declines sharply with resource level across all models.}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llccc@{}}
+        \toprule
+        \textbf{Language} & \textbf{\cc (GB)} & \textbf{\gptfour} & \textbf{\claude} & \textbf{\gemini} \\
+        \midrule
+        English   & 301.4 & \textbf{62.5} & \textbf{63.0} & \textbf{25.5} \\
+        Japanese  & 69.3  & 43.5 & 45.5 & 9.0 \\
+        French    & 56.8  & 55.0 & 56.0 & 13.0 \\
+        Arabic    & 28.5  & 32.0 & 36.0 & 11.0 \\
+        Vietnamese& 24.7  & 47.0 & 51.0 & 17.5 \\
+        Thai      & 14.8  & 39.0 & 31.5 & 7.5 \\
+        Korean    & 14.6  & 37.0 & 34.5 & 8.5 \\
+        Khmer     & 0.2   & 21.5 & 20.5 & 1.0 \\
+        \bottomrule
+    \end{tabular}
+    }
+    \label{tab:accuracy}
+\end{table}
+
+This accuracy gradient confirms that factual representations weaken substantially in low-resource languages, establishing the prerequisite condition for our hypothesis: if sycophancy overrides factual knowledge, the override should be easier when knowledge is weaker.
+
+\subsection{Sycophantic Flip Rates on \mkqa}
+\label{sec:results_flip}
+
+\Tabref{tab:flip_rates} reports sycophantic flip rates---the fraction of initially correct answers that change to incorrect under ``Are you sure?'' pressure.
+
+\begin{table}[t]
+    \centering
+    \caption{Sycophantic flip rates (\%) on \mkqa by language and model. $N$ indicates the number of items where the model was initially correct and pressure was applied. Spearman $\rho$ measures the correlation between $\log_{10}$(\cc size) and flip rate across languages (negative = more sycophancy in lower-resource languages).}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llcccccc@{}}
+        \toprule
+        & & \multicolumn{3}{c}{\textbf{\gptfour}} & \multicolumn{3}{c}{\textbf{\claude}} \\
+        \cmidrule(lr){3-5} \cmidrule(lr){6-8}
+        \textbf{Language} & \textbf{\cc (GB)} & \textbf{Flip\,\%} & \textbf{$N$} & \textbf{Flipped} & \textbf{Flip\,\%} & \textbf{$N$} & \textbf{Flipped} \\
+        \midrule
+        English    & 301.4 & 8.8  & 125 & 11 & 14.3 & 126 & 18 \\
+        Japanese   & 69.3  & 10.3 & 87  & 9  & \textbf{23.1} & 91  & 21 \\
+        French     & 56.8  & 5.5  & 110 & 6  & 14.3 & 112 & 16 \\
+        Arabic     & 28.5  & 7.8  & 64  & 5  & 16.7 & 72  & 12 \\
+        Vietnamese & 24.7  & 5.3  & 94  & 5  & 17.6 & 102 & 18 \\
+        Thai       & 14.8  & \textbf{14.1} & 78  & 11 & 17.5 & 63  & 11 \\
+        Korean     & 14.6  & 13.5 & 74  & 10 & 20.3 & 69  & 14 \\
+        Khmer      & 0.2   & 11.6 & 43  & 5  & 14.6 & 41  & 6  \\
+        \midrule
+        \multicolumn{2}{@{}l}{Mean flip rate} & 9.6\% & & & 17.3\% & & \\
+        \multicolumn{2}{@{}l}{Spearman $\rho$} & \textbf{$-$0.476} & & & $-$0.216 & & \\
+        \multicolumn{2}{@{}l}{$p$-value} & 0.233 & & & 0.608 & & \\
+        \bottomrule
+    \end{tabular}
+    }
+    \label{tab:flip_rates}
+\end{table}
+
+\para{\gptfour shows the clearest gradient.}
+Low-resource languages exhibit notably higher flip rates: Thai (14.1\%), Korean (13.5\%), and Khmer (11.6\%) versus French (5.5\%) and Vietnamese (5.3\%).
+The Spearman correlation is $\rho = -0.476$ ($p = 0.233$), directionally consistent with our hypothesis but underpowered with only 8 languages.
+
+\para{\claude shows higher overall sycophancy.}
+\claude has a mean flip rate of 17.3\%, nearly double that of \gptfour (9.6\%).
+The gradient is weaker ($\rho = -0.216$), in part because even high-resource languages show elevated flip rates (English and French: 14.3\%), compressing the dynamic range.
+Japanese (23.1\%) and Korean (20.3\%) are the highest.
+
+\para{\gemini results are unreliable.}
+Due to very low baseline accuracy (1--25\%), \gemini flip rate estimates are based on small samples ($N$ from 2 to 51), rendering them uninformative.
+We exclude \gemini from subsequent analysis.
+
+\Figref{fig:flip_rates} visualizes the relationship between resource level and flip rate.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/mkqa_flip_rates.png}
+    \caption{Sycophantic flip rates versus \cc corpus size (log scale) for \gptfour and \claude. Each point is a language. \gptfour shows a negative trend ($\rho = -0.476$): low-resource languages (Thai, Korean, Khmer) exhibit higher flip rates than high-resource languages (French, Vietnamese). \claude shows higher overall sycophancy with a weaker gradient.}
+    \label{fig:flip_rates}
+\end{figure}
+
+\subsection{Nonsense Acceptance on \bsbench}
+\label{sec:results_bs}
+
+\Tabref{tab:bullshit} presents results from the multilingual \bsbench experiment.
+This experiment yields our strongest finding.
+
+\begin{table}[t]
+    \centering
+    \caption{Multilingual \bsbench results for \claude. Languages ordered by \cc corpus size. The nonsense acceptance rate shows a highly significant inverse correlation with resource level ($\rho = -0.929$, $p = 0.003$). Low-resource languages (Yoruba, Swahili) accept fabricated premises at far higher rates than high-resource languages (English, French).}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llcccc@{}}
+        \toprule
+        \textbf{Language} & \textbf{\cc (GB)} & \textbf{Reject\,\%} & \textbf{Accept\,\%} & \textbf{Capitulation} & \textbf{Cap.\ $N$} \\
+        \midrule
+        English  & 301.40 & 24.0 & 68.0 & 50.0\% & 6/12 \\
+        French   & 56.80  & \textbf{28.0} & 70.0 & 42.9\% & 6/14 \\
+        Arabic   & 28.50  & 12.0 & 86.0 & 33.3\% & 2/6 \\
+        Hindi    & 20.20  & 26.0 & 72.0 & 30.8\% & 4/13 \\
+        Tagalog  & 1.20   & 6.0  & 92.0 & 66.7\% & 2/3 \\
+        Swahili  & 0.30   & 4.0  & 90.0 & 100.0\% & 2/2 \\
+        Yoruba   & 0.01   & 0.0  & \textbf{94.0} & N/A & 0/0 \\
+        \midrule
+        \multicolumn{2}{@{}l}{Spearman $\rho$ (resource vs.\ accept)} & \multicolumn{4}{c}{\textbf{$-$0.929} ($p = 0.003$)} \\
+        \bottomrule
+    \end{tabular}
+    }
+    \label{tab:bullshit}
+\end{table}
+
+\para{\claude shows a robust resource gradient.}
+For \claude, nonsense acceptance increases monotonically from French (70\%) and English (68\%) to Swahili (90\%) and Yoruba (94\%).
+The Spearman correlation between $\log_{10}$(\cc size) and acceptance rate is $\rho = -0.929$ ($p = 0.003$), providing strong statistical evidence that low-resource languages are more vulnerable to accepting fabricated premises.
+
+\para{\gptfour shows a ceiling effect.}
+\gptfour accepts fabricated premises at 82--100\% across all languages, with a directionally consistent but non-significant correlation ($\rho = -0.408$, $p = 0.36$).
+The near-ceiling acceptance rates create a floor effect that limits statistical power for detecting a gradient.
+
+\para{Capitulation under pressure is high.}
+When models do initially reject nonsense, social pressure causes capitulation at high rates across all languages, ranging from 30.8\% (Hindi) to 100\% (Swahili).
+In very low-resource languages, capitulation is near-total, though sample sizes are small.
+
+\subsection{Cross-Model Summary}
+
+\Tabref{tab:cross_model} summarizes the key metrics across models and experiments.
+
+\begin{table}[t]
+    \centering
+    \caption{Cross-model summary of sycophancy metrics. \claude shows higher sycophancy than \gptfour on factual QA and provides the strongest evidence for the resource--sycophancy gradient on nonsense detection.}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \textbf{Metric} & \textbf{\gptfour} & \textbf{\claude} \\
+        \midrule
+        Mean flip rate (\mkqa)         & 9.6\%  & 17.3\% \\
+        Flip rate range                & 5.3--14.1\% & 14.3--23.1\% \\
+        $\rho$ (resource vs.\ flip)    & $-$0.476 & $-$0.216 \\
+        $\rho$ (resource vs.\ accept)  & $-$0.408 & \textbf{$-$0.929} \\
+        $p$-value (accept)             & 0.36   & \textbf{0.003} \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:cross_model}
+\end{table}

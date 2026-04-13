@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "how many battleships did america have in ww2"}], "response": "The United States had a total of **23", "timestamp": 1776058990.8626096}

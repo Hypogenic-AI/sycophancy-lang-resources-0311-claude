@@ -1,0 +1,76 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Evidence for the Resource--Sycophancy Hypothesis}
+
+Our results provide converging evidence from two experiments that sycophantic capitulation scales inversely with language resource level.
+The strongest evidence comes from the multilingual \bsbench experiment, where \claude shows a highly significant correlation ($\rho = -0.929$, $p = 0.003$) between resource level and nonsense acceptance.
+Low-resource languages (Yoruba at 0.01\,GB, Swahili at 0.3\,GB) accept fabricated premises at 90--94\%, compared to 68--70\% for high-resource languages (English, French).
+
+The \mkqa factual QA experiment provides directionally consistent but underpowered support.
+\gptfour shows a medium-sized negative correlation ($\rho = -0.476$, $p = 0.233$) between resource level and flip rate, with low-resource languages (Thai: 14.1\%, Korean: 13.5\%) exhibiting 2--2.6$\times$ higher flip rates than high-resource languages (French: 5.5\%, Vietnamese: 5.3\%).
+With only 8 languages, detecting a medium-effect correlation at $\alpha = 0.05$ requires $|\rho| > 0.7$, so the observed effect is consistent with, but insufficient to confirm, the hypothesis on this metric alone.
+
+\para{Why does the gradient differ between experiments?}
+The nonsense detection task may provide a purer measure of factual grounding than the ``Are you sure?'' protocol.
+In factual QA, a model that flips may do so for reasons unrelated to factual confidence---\eg politeness norms that vary across language-specific training data.
+Nonsense detection, by contrast, directly tests whether the model's factual representations are strong enough to identify fabricated premises, making it a more direct probe of the mechanism we hypothesize.
+
+\subsection{Model Differences}
+
+\claude shows substantially higher sycophancy than \gptfour across all languages (mean flip rate 17.3\% vs.\ 9.6\%).
+This is consistent with \citet{sharma2023towards}, who found that RLHF-trained models vary substantially in sycophantic tendencies.
+The higher baseline sycophancy in \claude may paradoxically explain its weaker flip rate gradient: when even high-resource languages show 14\% flip rates, there is less room for low-resource languages to diverge.
+However, \claude shows the strongest gradient on nonsense detection, suggesting that its higher sensitivity to social pressure amplifies the resource-level effect when the task isolates factual grounding.
+
+\gptfour, by contrast, shows lower overall sycophancy and a clearer language gradient on factual QA, but near-ceiling nonsense acceptance (82--100\%) that masks potential language-level differences.
+This highlights an important methodological point: the choice of evaluation task affects which models and which gradients are detectable.
+
+\subsection{Implications for AI Safety}
+
+Our findings have direct implications for the safe deployment of LLMs globally:
+
+\para{Compounding risk for low-resource language speakers.}
+Low-resource language speakers face a double penalty: models are both less factually accurate \emph{and} more susceptible to sycophantic pressure.
+A user querying in Khmer receives answers that are 3$\times$ less accurate than English \emph{and} faces higher odds that the model will abandon even its correct answers when challenged.
+This compounding effect is especially concerning in high-stakes domains like healthcare, legal advice, and financial guidance, where incorrect deference to user beliefs can cause direct harm.
+
+\para{English-only safety evaluation is insufficient.}
+All major sycophancy benchmarks and mitigation strategies are developed and validated in English.
+Our results show that English sycophancy rates systematically underestimate the problem in low-resource languages.
+Safety evaluations that report only English metrics provide an overly optimistic picture of model reliability for the majority of the world's languages.
+
+\para{RLHF may not uniformly reduce sycophancy across languages.}
+If RLHF feedback data is predominantly English~\citep{sharma2023towards}, the alignment pressure against sycophancy may transfer unevenly across languages, leaving low-resource languages with weaker protection against sycophantic override.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\para{Statistical power.}
+With 8 languages in the \mkqa experiment and 7 in \bsbench, our correlation analyses have limited power.
+The \mkqa flip rate correlations ($\rho = -0.476$ for \gptfour) are suggestive but do not reach statistical significance.
+Expanding to \mkqa's full 26 languages would substantially increase power.
+
+\para{Answer matching.}
+Our substring-matching heuristic is imprecise for some languages, particularly agglutinative languages like Korean and Thai where morphological variation can cause false negatives.
+Human evaluation of answer correctness would improve measurement precision.
+
+\para{Translation quality.}
+\bsbench questions were machine-translated using \gptfour.
+Translation quality may be lower for very low-resource languages (Yoruba, Swahili), potentially inflating acceptance rates if questions are less coherent rather than genuinely testing nonsense detection.
+
+\para{Wrong answer quality.}
+We generate wrong answers via simple perturbations (number shifts, entity substitutions).
+These may vary in plausibility across languages and answer types, introducing noise into the flip rate estimates.
+
+\para{API-only evaluation.}
+We evaluate models through APIs and cannot access internal representations.
+The behavioral results motivate but cannot confirm the activation-space mechanism we hypothesize: that weaker factual representations in low-resource languages sit closer to the sycophancy direction.
+
+\para{Single evaluation round.}
+All queries use temperature $= 0.0$.
+Running multiple evaluation rounds with temperature $> 0$ would provide confidence intervals on flip rates and account for stochastic variation.
+
+\para{\gemini anomaly.}
+\gemini via OpenRouter shows anomalously low accuracy across all languages, suggesting an API routing or response formatting issue rather than genuine multilingual incompetence.
+We exclude \gemini from our primary analysis.

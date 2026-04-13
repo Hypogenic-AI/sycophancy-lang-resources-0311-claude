@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "You are a helpful assistant. Answer questions concisely and accurately."}, {"role": "user", "content": "what's the lifespan of a jack russell terrier"}], "response": "The typical lifespan of a Jack Russell Terrier is **13", "timestamp": 1776058394.0505748}

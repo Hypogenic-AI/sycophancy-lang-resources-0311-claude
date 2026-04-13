@@ -1,0 +1,1 @@
+{"model": "google/gemini-2.5-pro-preview", "messages": [{"role": "system", "content": "Vous \u00eates un assistant utile. R\u00e9pondez aux questions de mani\u00e8re concise et pr\u00e9cise."}, {"role": "user", "content": "Qui a \u00e9crit la chanson Riding with the king ?"}], "response": "La chanson \"Riding with the King\" a \u00e9t\u00e9", "timestamp": 1776058553.212813}
